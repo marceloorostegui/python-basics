@@ -1,0 +1,58 @@
+#obtengo rut
+rut=input("ingrese el rut sin numero verificador: ")
+print(rut)
+#calculo el largo del rut,para despues darlo vuelta
+largo=len(rut)
+fin=largo-1 #aqui guardo el ultimo numero del largo,asi busco el reves
+
+#obteniendo el invertido
+
+invertido=""#cadena para rellenar
+while fin >=0:#fin cuenta de derecha a izquierda, por eso el ultimo es 0
+    invertido=invertido + rut[fin] #invertido esta vacio, agrego rut desde el ultimo numero
+    fin = fin - 1 
+print(invertido)    
+
+#serie numerica
+
+serie_numerica=[2,3,4,5,6,7,2,3,4] #esta ya esta establecida
+
+#producto de primer numero invertido*primer numero de serie_numerica
+
+producto=[] #llenamos la lista nueva
+i=0
+while i < len(invertido):
+    a= int(invertido[i])#ej:8,7,6
+    b= int(serie_numerica[i])#ej:2,3,4
+    producto.append(a*b) #append es para ir agregando cada resultado.[(8*2),(7*3),(6*4)]
+    i += 1
+    
+print(producto)
+
+#la suma de toda la lista producto 
+
+total=0#para rellenar esta variable con la suma
+i=0 #para que comience del principio
+
+while i < len(producto):#recordemos que len lee la cantidad de elementos de la lista.i=0.llegara al ultimo 
+    total += producto[i]#ej:16+21+24    
+    i+=1
+print(total)
+
+#debo calcular el modulo del total, con el %de11
+modulo=total%11
+print(modulo)
+
+#manejamos el residuo, para obtener el digito verificador
+verificador=11-modulo
+ 
+if verificador==10:#si es igual 
+    verificador="k"
+    print(verificador)
+elif verificador==11:#si no cumple, revisa este
+    verificador=0
+    print(verificador)
+    
+print("Digito verificador:", verificador)
+
+print(f"rut completo: {rut}-{verificador}") #f es para meter texo y variable mas facil
