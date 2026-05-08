@@ -1,2 +1,2 @@
 # python-basics
-jercicios básicos de programación en Python (primer año)
+Ejercicios básicos de programación en Python (primer año)
